@@ -95,8 +95,12 @@ export const HoverNavigation = ({
 		// set hover index on projects when on "/projects"
 		const splittedURL = window.location.href.split("/");
 
-		if (splittedURL[splittedURL.length - 1]) {
+		let tabName = splittedURL[splittedURL.length - 1];
+
+		if (tabName == "projects") {
 			setActiveIndex(2);
+		} else if (tabName == "uses") {
+			setActiveIndex(3);
 		}
 
 		return () => observer.disconnect();

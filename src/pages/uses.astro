@@ -1,0 +1,320 @@
+---
+import PageLayout from "@/layouts/PageLayout.astro";
+import Footer from "@/components/global/FooterComponent.astro";
+import Item from "@/components/uses/Item.astro";
+import Card from "@/components/global/Card.astro";
+---
+
+<PageLayout
+	title="Uses"
+	description="An in-depth look into what Ryan uses"
+	thumbnail="/images/profile/contact_photo.webp"
+>
+	<div class="mb-8 pt-20 text-center">
+		<h1 class="mt-10 mb-5 text-center text-5xl">Uses</h1>
+		<p class="px-4 text-lg">
+			An in-depth look into what I use.
+			<br class="hidden sm:block" />{" "}
+			Inspired by the <a
+				href="https://uses.tech/"
+				target="_blank"
+				class="hover:text-accent italic underline">uses.tech</a
+			> tradition.
+		</p>
+	</div>
+	<div class="flex w-full flex-col items-center justify-center pb-20">
+		<Card
+			shadowColor="rgba(4, 57, 57, 0.5)"
+			className="theme-dark-card animate-fadeIn w-[90%] bg-gradient-to-br from-[#101010] to-[#202020] md:w-[600px] lg:w-2/5"
+		>
+			<div class="px-4 py-2 text-center md:px-10 md:py-10 md:text-left">
+				<h2 class="mb-4 text-3xl font-bold">Software</h2>
+				<div class="sm:ml-4">
+					<div class="mb-4 text-2xl font-bold">Frontend</div>
+					<div
+						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
+					>
+						<Item
+							imgSrc="/images/uses/software/frontend/svelte.svg"
+							imgAlt="Svelte"
+							label="Svelte"
+							href="https://svelte.dev/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/frontend/tailwindcss.svg"
+							imgAlt="Tailwind"
+							label="Tailwind"
+							href="https://tailwindcss.com/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/frontend/astro.svg"
+							imgAlt="Astro"
+							label="Astro"
+							href="https://astro.build/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/frontend/react.svg"
+							imgAlt="React"
+							label="React"
+							href="https://react.dev/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/backend/typescript.svg"
+							imgAlt="Typescript"
+							label="Typescript"
+							href="https://www.typescriptlang.org/"
+						/>
+					</div>
+					<div class="mb-4 text-2xl font-bold">Backend</div>
+					<div
+						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
+					>
+						<Item
+							imgSrc="/images/uses/software/backend/golang.svg"
+							imgAlt="Go"
+							label="Go"
+							href="https://go.dev/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/backend/rust.svg"
+							imgAlt="Rust"
+							label="Rust"
+							href="https://rust-lang.org/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/backend/csharp.svg"
+							imgAlt="C#"
+							label="C#"
+							href="https://learn.microsoft.com/en-us/dotnet/csharp/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/backend/typescript.svg"
+							imgAlt="Typescript"
+							label="Typescript"
+							href="https://www.typescriptlang.org/"
+						/>
+					</div>
+					<div class="mb-4 text-2xl font-bold">Code Editors</div>
+					<div
+						class="mb-4 flex flex-row items-start justify-start gap-5"
+					>
+						<Item
+							imgSrc="/images/uses/software/code_editors/zed.webp"
+							imgAlt="Zed"
+							label="Zed"
+							href="https://zed.dev/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/code_editors/cursor.webp"
+							imgAlt="Cursor"
+							label="Cursor"
+							href="https://cursor.com/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/code_editors/vim.svg"
+							imgAlt="Vim"
+							label="Vim"
+							href="https://www.vim.org/"
+						/>
+					</div>
+					<ul class="mb-8 list-inside list-disc pl-2">
+						<li>
+							<b>Zed Theme</b>: <a
+								href="https://zedext.dev/extensions/catppuccin-blur"
+								class="hover:text-accent underline"
+								target="_blank"
+								>Catppuccin Espresso (Blur) [Light]</a
+							>
+						</li>
+					</ul>
+					<div class="mb-4 text-2xl font-bold">Self-hosted</div>
+					<div
+						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
+					>
+						<Item
+							imgSrc="/images/uses/software/self_hosted/forgejo.svg"
+							imgAlt="Forgejo"
+							label="Forgejo"
+							href="https://git.rython.dev/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/self_hosted/docker.svg"
+							imgAlt="Docker"
+							label="Docker"
+							href="https://www.docker.com/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/self_hosted/caddy.svg"
+							imgAlt="Caddy"
+							label="Caddy"
+							href="https://caddyserver.com/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/self_hosted/immich.svg"
+							imgAlt="Immich"
+							label="Immich"
+							href="https://immich.app/"
+						/>
+					</div>
+					<div class="mb-4 text-2xl font-bold">Browsers</div>
+					<div
+						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
+					>
+						<Item
+							imgSrc="/images/uses/software/browsers/brave.svg"
+							imgAlt="Brave"
+							label="Brave"
+							href="https://brave.com/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/browsers/zen.svg"
+							imgAlt="Zen"
+							label="Zen"
+							href="https://zen-browser.app/"
+						/>
+					</div>
+					<div class="mb-4 text-2xl font-bold">Others</div>
+					<div
+						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
+					>
+						<Item
+							imgSrc="/images/uses/software/others/protonpass.svg"
+							imgAlt="ProtonPass"
+							label="ProtonPass"
+							href="https://proton.me/pass"
+							sponsored={true}
+						/>
+						<Item
+							imgSrc="/images/uses/software/others/protonvpn.svg"
+							imgAlt="ProtonVPN"
+							label="ProtonVPN"
+							href="https://protonvpn.com/"
+							sponsored={true}
+						/>
+						<Item
+							imgSrc="/images/uses/software/others/localsend.svg"
+							imgAlt="LocalSend"
+							label="LocalSend"
+							href="https://localsend.org/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/others/notion.svg"
+							imgAlt="Notion"
+							label="Notion"
+							href="https://www.notion.com/"
+						/>
+						<Item
+							imgSrc="/images/uses/software/others/termius.webp"
+							imgAlt="Termius"
+							label="Termius"
+							href="https://termius.com/"
+						/>
+					</div>
+				</div>
+				<hr class="border-accent w-full border border-solid" />
+				<h2 class="mt-4 mb-4 text-3xl font-bold">Content Creation</h2>
+				<div class="sm:ml-4">
+					<div class="mb-4 text-2xl font-bold">Streaming</div>
+					<div
+						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
+					>
+						<Item
+							imgSrc="/images/uses/content_creation/streaming/twitch.svg"
+							imgAlt="Twitch"
+							label="Twitch"
+							href="https://twitch.tv/"
+						/>
+						<Item
+							imgSrc="/images/uses/content_creation/streaming/obs.svg"
+							imgAlt="OBS"
+							label="OBS"
+							href="https://obsproject.com/"
+						/>
+						<Item
+							imgSrc="/images/uses/content_creation/streaming/streamerbot.svg"
+							imgAlt="Streamer.Bot"
+							label="Streamer.Bot"
+							href="https://streamer.bot/"
+						/>
+
+						<Item
+							imgSrc="/images/uses/content_creation/streaming/serybot.webp"
+							imgAlt="Sery Bot"
+							label="Sery Bot"
+							href="https://docs.sery.bot/"
+						/>
+					</div>
+					<div class="mb-4 text-2xl font-bold">Video Editing</div>
+					<div
+						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
+					>
+						<Item
+							imgSrc="/images/uses/content_creation/video_editing/davinci.svg"
+							imgAlt="Davinci Resolve"
+							label="Davinci Resolve"
+							href="https://www.blackmagicdesign.com/products/davinciresolve/"
+						/>
+						<Item
+							imgSrc="/images/uses/content_creation/video_editing/edits.svg"
+							imgAlt="Edits"
+							label="Edits"
+							href="https://edits.instagram.com/"
+						/>
+					</div>
+				</div>
+				<hr class="border-accent w-full border border-solid" />
+				<h2 class="mt-4 mb-4 text-3xl font-bold">Hardware</h2>
+				<div class="text-left sm:ml-4">
+					<div class="mb-4 text-2xl font-bold">Laptop</div>
+					<ul class="list-inside list-disc pl-2">
+						<li><b>Model:</b> ASUS TUF Gaming</li>
+						<li><b>GPU:</b> RTX 3060</li>
+						<li><b>CPU:</b> Intel Core i5-11300H</li>
+						<li><b>RAM:</b> 16GB DDR4</li>
+						<li><b>Operating System:</b> Windows 11</li>
+						<li><b>Windows Subsystem Linux:</b> NixOS</li>
+					</ul>
+					<div class="mt-8 mb-4 text-2xl font-bold">Keyboard</div>
+					<ul class="list-inside list-disc pl-2">
+						<li><b>Model:</b> Keychron V8 Max</li>
+						<li><b>Switches:</b> Caramel Latte Axis</li>
+						<li><b>Layout:</b> 65% Alice Layout</li>
+					</ul>
+					<div class="mt-8 mb-4 text-2xl font-bold">Smartphone</div>
+					<ul class="list-inside list-disc pl-2">
+						<li>Honor Magic V2</li>
+						<li>
+							<b>Operating System:</b> MagicOS 10 (Android 16)
+						</li>
+					</ul>
+					<div class="mt-8 mb-4 text-2xl font-bold">VPS</div>
+					<ul class="list-inside list-disc pl-2">
+						<li>
+							<b>Operating System:</b> Ubuntu
+						</li>
+					</ul>
+					<div class="mt-8 mb-4 text-2xl font-bold">
+						Other Peripherals
+					</div>
+					<ul class="list-inside list-disc pl-2">
+						<li><b>Stream Deck:</b> Elgato Stream Deck</li>
+						<li>
+							<b>Second Monitor:</b>{" "}
+							<a
+								href="https://shopee.com.my/product/453535438/19672206627"
+								class="hover:text-accent underline"
+								>Thinkvision M15 15"6 FHD</a
+							>
+						</li>
+						<li><b>Earbuds:</b> Sony WF-1000XM5</li>
+						<li>
+							<b>Microphone:</b> Sudotack USB Condenser Microphone
+						</li>
+					</ul>
+				</div>
+			</div>
+		</Card>
+	</div>
+</PageLayout>
+
+<Footer />

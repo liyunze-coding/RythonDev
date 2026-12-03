@@ -1,0 +1,72 @@
+---
+import { AnimatedTooltip } from "@/components/ui/animated-tooltip";
+interface Props {
+	label: string;
+	imgSrc: string;
+	imgAlt: string;
+	href?: string;
+	backgroundColor?: string;
+	sponsored?: boolean;
+}
+
+const { label, imgSrc, imgAlt, href, backgroundColor, sponsored } = Astro.props;
+---
+
+{
+	!href && (
+		<div>
+			<div
+				class="flex flex-col items-center justify-center rounded-xl px-2 py-2"
+				style={
+					backgroundColor
+						? `background: ${backgroundColor ?? ""}`
+						: ""
+				}
+			>
+				{!sponsored && (
+					<img
+						src={imgSrc}
+						alt={imgAlt}
+						width="50"
+						class="aspect-square"
+					/>
+				)}
+				{sponsored && (
+					<AnimatedTooltip name={label} image={imgSrc} client:idle />
+				)}
+			</div>
+			<div class="mt-2 text-center text-sm">{label}</div>
+		</div>
+	)
+}
+{
+	href && (
+		<a href={href} target="_blank">
+			<div
+				class="flex flex-col items-center justify-center rounded-xl px-2 py-2"
+				style={
+					backgroundColor
+						? `background: ${backgroundColor ?? ""}`
+						: ""
+				}
+			>
+				{!sponsored && (
+					<img
+						src={imgSrc}
+						alt={imgAlt}
+						width="50"
+						class="aspect-square rounded-lg"
+					/>
+				)}
+				{sponsored && (
+					<AnimatedTooltip name={label} image={imgSrc} client:idle />
+				)}
+			</div>
+			<div
+				class={`mt-2 text-center text-sm ${sponsored ? "text-green-400" : ""}`}
+			>
+				{label}
+			</div>
+		</a>
+	)
+}

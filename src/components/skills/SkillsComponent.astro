@@ -71,13 +71,36 @@ import Card from "../global/Card.astro";
 						>.
 					</p>
 				</div>
-				<div class="text-center lg:text-left">
+				<div
+					class="flex flex-col items-start justify-start gap-5 text-center sm:flex-row lg:text-left"
+				>
+					<a
+						href="/uses"
+						class="bg-primary text-secondary hover:bg-accent rounded-full px-5 py-2 font-semibold transition-colors duration-150 hover:text-black"
+					>
+						What I Use
+					</a>
 					<a
 						href="./RythonDev_SoftwareDeveloper_Resume.pdf"
 						target="_blank"
-						class="bg-primary text-secondary hover:bg-accent rounded-full px-5 py-2 font-semibold transition-colors duration-150 hover:text-black"
+						class="bg-secondary text-accent border-accent hover:bg-accent flex flex-row items-center justify-center gap-2 rounded-full border-2 border-solid px-5 py-2 font-semibold transition-colors duration-150 hover:text-black"
 					>
 						View Resume
+
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke-width="1.5"
+							stroke="currentColor"
+							class="size-4"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+							></path>
+						</svg>
 					</a>
 				</div>
 			</div>
