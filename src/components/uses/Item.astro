@@ -7,66 +7,65 @@ interface Props {
 	href?: string;
 	backgroundColor?: string;
 	sponsored?: boolean;
+	isPrimary?: boolean;
+	tag?: string;
 }
 
-const { label, imgSrc, imgAlt, href, backgroundColor, sponsored } = Astro.props;
+const {
+	label,
+	imgSrc,
+	imgAlt,
+	href,
+	backgroundColor,
+	sponsored = false,
+	tag,
+} = Astro.props;
+
+const Tag = href ? "a" : "div";
+const tagProps = href
+	? { href, target: "_blank", rel: "noopener noreferrer" }
+	: {};
 ---
 
-{
-	!href && (
-		<div>
-			<div
-				class="flex flex-col items-center justify-center rounded-xl px-2 py-2"
-				style={
-					backgroundColor
-						? `background: ${backgroundColor ?? ""}`
-						: ""
-				}
-			>
-				{!sponsored && (
-					<img
-						src={imgSrc}
-						alt={imgAlt}
-						width="50"
-						class="aspect-square"
-					/>
-				)}
-				{sponsored && (
-					<AnimatedTooltip name={label} image={imgSrc} client:idle />
-				)}
-			</div>
-			<div class="mt-2 text-center text-sm">{label}</div>
-		</div>
-	)
-}
-{
-	href && (
-		<a href={href} target="_blank">
-			<div
-				class="flex flex-col items-center justify-center rounded-xl px-2 py-2"
-				style={
-					backgroundColor
-						? `background: ${backgroundColor ?? ""}`
-						: ""
-				}
-			>
-				{!sponsored && (
-					<img
-						src={imgSrc}
-						alt={imgAlt}
-						width="50"
-						class="aspect-square rounded-lg"
-					/>
-				)}
-				{sponsored && (
-					<AnimatedTooltip name={label} image={imgSrc} client:idle />
-				)}
-			</div>
-			<div
-				class={`mt-2 text-center text-sm ${sponsored ? "text-green-400" : ""}`}
-			>
-				{label}
-			</div>
-		</a>
-	)
-}
+<Tag class="group" {...tagProps}>
+	<div
+		class="flex flex-col items-center justify-center rounded-xl px-2 py-2"
+		style={backgroundColor ? `background: ${backgroundColor}` : undefined}
+	>
+		{
+			sponsored ? (
+				<AnimatedTooltip
+					className="bg-green-800"
+					tag="Sponsored"
+					name={label}
+					image={imgSrc}
+					client:idle
+				/>
+			) : tag != undefined ? (
+				<AnimatedTooltip
+					className="bg-black"
+					tag={tag}
+					name={label}
+					image={imgSrc}
+					client:idle
+				/>
+			) : (
+				<img
+					src={imgSrc}
+					alt={imgAlt}
+					width="50"
+					class="aspect-square rounded-lg"
+				/>
+			)
+		}
+	</div>
+	<div
+		class:list={[
+			"mt-2 text-center text-sm group-hover:underline",
+			{ "text-green-400": sponsored },
+			{ "font-semibold": tag != undefined },
+		]}
+	>
+		{label}
+	</div>
+</Tag>
