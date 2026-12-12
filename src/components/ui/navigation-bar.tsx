@@ -97,6 +97,10 @@ export const HoverNavigation = ({
 
 		let tabName = splittedURL[splittedURL.length - 1];
 
+		if (tabName == null || tabName == "") {
+			tabName = splittedURL[splittedURL.length - 2];
+		}
+
 		if (tabName == "projects") {
 			setActiveIndex(2);
 		} else if (tabName == "uses") {
