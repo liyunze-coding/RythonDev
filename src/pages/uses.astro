@@ -3,6 +3,9 @@ import PageLayout from "@/layouts/PageLayout.astro";
 import Footer from "@/components/global/FooterComponent.astro";
 import Item from "@/components/uses/Item.astro";
 import Card from "@/components/global/Card.astro";
+
+const itemGridClass =
+	"flex flex-wrap items-start justify-center gap-5 [&>*]:w-[calc((100%-1.25rem)/3)] sm:[&>*]:w-[calc((100%-2.5rem)/4)] md:grid md:grid-cols-3 md:justify-start md:[&>*]:w-auto xl:grid-cols-5";
 ---
 
 <PageLayout
@@ -31,9 +34,7 @@ import Card from "@/components/global/Card.astro";
 				<h2 class="mb-4 text-3xl font-bold">Software</h2>
 				<div class="sm:ml-4">
 					<div class="mb-4 text-2xl font-bold">Frontend</div>
-					<div
-						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
-					>
+					<div class={`mb-8 ${itemGridClass}`}>
 						<Item
 							imgSrc="/images/uses/software/frontend/svelte.svg"
 							imgAlt="Svelte"
@@ -67,9 +68,7 @@ import Card from "@/components/global/Card.astro";
 						/>
 					</div>
 					<div class="mb-4 text-2xl font-bold">Backend</div>
-					<div
-						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
-					>
+					<div class={`mb-8 ${itemGridClass}`}>
 						<Item
 							imgSrc="/images/uses/software/backend/golang.svg"
 							imgAlt="Go"
@@ -96,9 +95,7 @@ import Card from "@/components/global/Card.astro";
 						/>
 					</div>
 					<div class="mb-4 text-2xl font-bold">Code Editors</div>
-					<div
-						class="mb-4 flex flex-row items-start justify-start gap-5"
-					>
+					<div class={`mb-4 ${itemGridClass}`}>
 						<Item
 							imgSrc="/images/uses/software/code_editors/zed.webp"
 							imgAlt="Zed"
@@ -130,9 +127,7 @@ import Card from "@/components/global/Card.astro";
 						</li>
 					</ul>
 					<div class="mb-4 text-2xl font-bold">Self-hosted</div>
-					<div
-						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
-					>
+					<div class={`mb-8 ${itemGridClass}`}>
 						<Item
 							imgSrc="/images/uses/software/self_hosted/forgejo.svg"
 							imgAlt="Forgejo"
@@ -160,9 +155,7 @@ import Card from "@/components/global/Card.astro";
 						/>
 					</div>
 					<div class="mb-4 text-2xl font-bold">Browsers</div>
-					<div
-						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
-					>
+					<div class={`mb-8 ${itemGridClass}`}>
 						<Item
 							imgSrc="/images/uses/software/browsers/brave.svg"
 							imgAlt="Brave"
@@ -178,9 +171,7 @@ import Card from "@/components/global/Card.astro";
 						/>
 					</div>
 					<div class="mb-4 text-2xl font-bold">Others</div>
-					<div
-						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
-					>
+					<div class={`mb-8 ${itemGridClass}`}>
 						<Item
 							imgSrc="/images/uses/software/others/protonpass.svg"
 							imgAlt="ProtonPass"
@@ -225,15 +216,19 @@ import Card from "@/components/global/Card.astro";
 							label="Arke"
 							href="https://github.com/Koimsurai/Arke"
 						/>
+						<Item
+							imgSrc="/images/uses/software/others/stirling-pdf.svg"
+							imgAlt="Stirling PDF"
+							label="Stirling PDF"
+							href="https://www.stirling.com/product/editor"
+						/>
 					</div>
 				</div>
 				<hr class="border-accent w-full border border-solid" />
 				<h2 class="mt-4 mb-4 text-3xl font-bold">Content Creation</h2>
 				<div class="sm:ml-4">
 					<div class="mb-4 text-2xl font-bold">Streaming</div>
-					<div
-						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
-					>
+					<div class={`mb-8 ${itemGridClass}`}>
 						<Item
 							imgSrc="/images/uses/content_creation/streaming/twitch.svg"
 							imgAlt="Twitch"
@@ -261,9 +256,7 @@ import Card from "@/components/global/Card.astro";
 						/>
 					</div>
 					<div class="mb-4 text-2xl font-bold">Video Editing</div>
-					<div
-						class="mb-8 flex flex-row flex-wrap items-center justify-center gap-5 md:items-start md:justify-start"
-					>
+					<div class={`mb-8 ${itemGridClass}`}>
 						<Item
 							imgSrc="/images/uses/content_creation/video_editing/davinci.svg"
 							imgAlt="Davinci Resolve"
