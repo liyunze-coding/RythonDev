@@ -5,6 +5,7 @@ interface Props {
 	imgSrc: string;
 	imgAlt: string;
 	href?: string;
+	description?: string;
 	backgroundColor?: string;
 	sponsored?: boolean;
 	isPrimary?: boolean;
@@ -16,18 +17,25 @@ const {
 	imgSrc,
 	imgAlt,
 	href,
+	description,
 	backgroundColor,
 	sponsored = false,
 	tag,
 } = Astro.props;
-
-const Tag = href ? "a" : "div";
-const tagProps = href
-	? { href, target: "_blank", rel: "noopener noreferrer" }
-	: {};
 ---
 
-<Tag class="group" {...tagProps}>
+<button
+	type="button"
+	class="group cursor-pointer text-left"
+	data-uses-item
+	data-label={label}
+	data-img-src={imgSrc}
+	data-img-alt={imgAlt}
+	data-href={href}
+	data-description={description}
+	data-tag={sponsored ? "Sponsored" : tag}
+	data-sponsored={sponsored ? "true" : undefined}
+>
 	<div
 		class="flex flex-col items-center justify-center rounded-xl px-2 py-2"
 		style={backgroundColor ? `background: ${backgroundColor}` : undefined}
@@ -68,4 +76,4 @@ const tagProps = href
 	>
 		{label}
 	</div>
-</Tag>
+</button>

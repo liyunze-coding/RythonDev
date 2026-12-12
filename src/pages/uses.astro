@@ -2,6 +2,7 @@
 import PageLayout from "@/layouts/PageLayout.astro";
 import Footer from "@/components/global/FooterComponent.astro";
 import Item from "@/components/uses/Item.astro";
+import ItemModal from "@/components/uses/ItemModal.astro";
 import Card from "@/components/global/Card.astro";
 
 const itemGridClass =
@@ -41,30 +42,35 @@ const itemGridClass =
 							label="Svelte"
 							tag="Favourite"
 							href="https://svelte.dev/"
+							description="My go-to frontend framework for interactive web apps and UI components."
 						/>
 						<Item
 							imgSrc="/images/uses/software/frontend/tailwindcss.svg"
 							imgAlt="Tailwind"
 							label="Tailwind"
 							href="https://tailwindcss.com/"
+							description="My utility-first CSS framework of choice for styling nearly every web project."
 						/>
 						<Item
 							imgSrc="/images/uses/software/frontend/astro.svg"
 							imgAlt="Astro"
 							label="Astro"
 							href="https://astro.build/"
+							description="What powers this portfolio and other fast, content-focused websites I build."
 						/>
 						<Item
 							imgSrc="/images/uses/software/frontend/react.svg"
 							imgAlt="React"
 							label="React"
 							href="https://react.dev/"
+							description="Used for ecosystem-heavy projects and interactive UI libraries."
 						/>
 						<Item
-							imgSrc="/images/uses/software/backend/typescript.svg"
+							imgSrc="/images/uses/software/frontend/typescript.svg"
 							imgAlt="Typescript"
 							label="Typescript"
 							href="https://www.typescriptlang.org/"
+							description="My default language for frontend development to keep codebases type-safe."
 						/>
 					</div>
 					<div class="mb-4 text-2xl font-bold">Backend</div>
@@ -74,24 +80,28 @@ const itemGridClass =
 							imgAlt="Go"
 							label="Go"
 							href="https://go.dev/"
+							description="My pick for fast and lightweight backend solutions. Uses less resources than Typescript, results in less build files than Rust."
 						/>
 						<Item
 							imgSrc="/images/uses/software/backend/rust.svg"
 							imgAlt="Rust"
 							label="Rust"
 							href="https://rust-lang.org/"
+							description="Used when I want maximum performance, safety, and low-level control. I primarily use it for Discord bots."
 						/>
 						<Item
 							imgSrc="/images/uses/software/backend/csharp.svg"
 							imgAlt="C#"
 							label="C#"
 							href="https://learn.microsoft.com/en-us/dotnet/csharp/"
+							description="Used for Streamer.Bot scripts mainly."
 						/>
 						<Item
-							imgSrc="/images/uses/software/backend/typescript.svg"
-							imgAlt="Typescript"
-							label="Typescript"
-							href="https://www.typescriptlang.org/"
+							imgSrc="/images/uses/software/backend/bun.svg"
+							imgAlt="Bun"
+							label="Bun"
+							href="https://bun.com/"
+							description="All-in-one runtime, package manager, test runner, bundler, type checker and formatter! I prefer Bun for hobby projects."
 						/>
 					</div>
 					<div class="mb-4 text-2xl font-bold">Code Editors</div>
@@ -102,18 +112,21 @@ const itemGridClass =
 							label="Zed"
 							tag="Primary"
 							href="https://zed.dev/"
+							description="My preferred editor. Blazingly fast and minimal."
 						/>
 						<Item
 							imgSrc="/images/uses/software/code_editors/cursor.webp"
 							imgAlt="Cursor"
 							label="Cursor"
 							href="https://cursor.com/"
+							description="My go-to editor when I want AI-assisted coding and refactoring, while I have my Cursor Pro free trial."
 						/>
 						<Item
 							imgSrc="/images/uses/software/code_editors/vim.svg"
 							imgAlt="Vim"
 							label="Vim"
 							href="https://www.vim.org/"
+							description="Used for quick edits in the terminal and over SSH on my VPS."
 						/>
 					</div>
 					<ul class="mb-8 list-inside list-disc pl-2">
@@ -134,24 +147,28 @@ const itemGridClass =
 							label="Forgejo"
 							tag="Github Replacement"
 							href="https://git.rython.dev/"
+							description="Self-hosted Git forge where I host my own repositories and mirrors."
 						/>
 						<Item
 							imgSrc="/images/uses/software/self_hosted/docker.svg"
 							imgAlt="Docker"
 							label="Docker"
 							href="https://www.docker.com/"
+							description="Used to containerize and deploy all of my self-hosted services and apps."
 						/>
 						<Item
 							imgSrc="/images/uses/software/self_hosted/caddy.svg"
 							imgAlt="Caddy"
 							label="Caddy"
 							href="https://caddyserver.com/"
+							description="My reverse proxy with automatic HTTPS for all self-hosted services."
 						/>
 						<Item
 							imgSrc="/images/uses/software/self_hosted/immich.svg"
 							imgAlt="Immich"
 							label="Immich"
 							href="https://immich.app/"
+							description="Self-hosted photo and video backup solution as a private Google Photos alternative."
 						/>
 					</div>
 					<div class="mb-4 text-2xl font-bold">Browsers</div>
@@ -162,12 +179,14 @@ const itemGridClass =
 							label="Brave"
 							tag="Primary"
 							href="https://brave.com/"
+							description="My primary daily browser with built-in ad and tracker blocking."
 						/>
 						<Item
 							imgSrc="/images/uses/software/browsers/zen.svg"
 							imgAlt="Zen"
 							label="Zen"
 							href="https://zen-browser.app/"
+							description="My secondary Firefox-based browser for clean workspaces and vertical tabs."
 						/>
 					</div>
 					<div class="mb-4 text-2xl font-bold">Others</div>
@@ -178,6 +197,7 @@ const itemGridClass =
 							label="ProtonPass"
 							href="https://go.getproton.me/aff_c?offer_id=38&aff_id=13777&url_id=837"
 							sponsored={true}
+							description="My password manager for storing logins, passkeys, and email aliases securely."
 						/>
 						<Item
 							imgSrc="/images/uses/software/others/protonvpn.svg"
@@ -185,42 +205,49 @@ const itemGridClass =
 							label="ProtonVPN"
 							href="https://go.getproton.me/aff_c?offer_id=26&aff_id=13777&url_id=277"
 							sponsored={true}
+							description="My VPN of choice for privacy and secure browsing on public networks."
 						/>
 						<Item
 							imgSrc="/images/uses/software/others/localsend.svg"
 							imgAlt="LocalSend"
 							label="LocalSend"
 							href="https://localsend.org/"
+							description="Fast, open-source file sharing between my laptop and phone over local Wi-Fi."
 						/>
 						<Item
 							imgSrc="/images/uses/software/others/notion.svg"
 							imgAlt="Notion"
 							label="Notion"
 							href="https://www.notion.com/"
+							description="Where I organize notes, project plans, and content ideas."
 						/>
 						<Item
 							imgSrc="/images/uses/software/others/termius.webp"
 							imgAlt="Termius"
 							label="Termius"
 							href="https://termius.com/"
+							description="My SSH client for managing my VPS and remote servers."
 						/>
 						<Item
 							imgSrc="/images/uses/software/others/wiztree.webp"
 							imgAlt="WizTree"
 							label="WizTree"
 							href="https://www.diskanalyzer.com/"
+							description="Blazing-fast disk space analyzer on Windows to find what's eating up storage."
 						/>
 						<Item
 							imgSrc="/images/uses/software/others/arke.svg"
 							imgAlt="Arke"
 							label="Arke"
 							href="https://github.com/Koimsurai/Arke"
+							description="Lightweight utility tool I keep in my workflow."
 						/>
 						<Item
 							imgSrc="/images/uses/software/others/stirling-pdf.svg"
 							imgAlt="Stirling PDF"
 							label="Stirling PDF"
 							href="https://www.stirling.com/product/editor"
+							description="All-in-one PDF tool for merging, splitting, and editing PDFs."
 						/>
 					</div>
 				</div>
@@ -234,18 +261,21 @@ const itemGridClass =
 							imgAlt="Twitch"
 							label="Twitch"
 							href="https://twitch.tv/"
+							description="Where I livestream coding sessions and hang out with the community."
 						/>
 						<Item
 							imgSrc="/images/uses/content_creation/streaming/obs.svg"
 							imgAlt="OBS"
 							label="OBS"
 							href="https://obsproject.com/"
+							description="My broadcasting and screen recording software for streams and videos."
 						/>
 						<Item
 							imgSrc="/images/uses/content_creation/streaming/streamerbot.svg"
 							imgAlt="Streamer.Bot"
 							label="Streamer.Bot"
 							href="https://streamer.bot/"
+							description="Handles stream automations, custom alerts, and interactive channel point redeems."
 						/>
 
 						<Item
@@ -253,6 +283,7 @@ const itemGridClass =
 							imgAlt="Sery Bot"
 							label="Sery Bot"
 							href="https://docs.sery.bot/"
+							description="Keeps my Twitch chat safe from follow bots and hate raids."
 						/>
 					</div>
 					<div class="mb-4 text-2xl font-bold">Video Editing</div>
@@ -262,12 +293,14 @@ const itemGridClass =
 							imgAlt="Davinci Resolve"
 							label="Davinci Resolve"
 							href="https://www.blackmagicdesign.com/products/davinciresolve/"
+							description="My main video editor for long-form YouTube videos and short form content."
 						/>
 						<Item
 							imgSrc="/images/uses/content_creation/video_editing/edits.svg"
 							imgAlt="Edits"
 							label="Edits"
 							href="https://edits.instagram.com/"
+							description="Quick mobile editing for short-form reels and clips, mainly for generating subtitles on mobile."
 						/>
 					</div>
 				</div>
@@ -319,6 +352,7 @@ const itemGridClass =
 			</div>
 		</Card>
 	</div>
+	<ItemModal />
 </PageLayout>
 
 <Footer />
