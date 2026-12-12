@@ -1,7 +1,7 @@
 <dialog
 	id="uses-item-modal"
 	aria-labelledby="uses-modal-title"
-	class="theme-dark-card m-auto w-[92vw] max-w-xl rounded-2xl border border-white/15 bg-gradient-to-br from-[#101010] to-[#202020] p-0 text-white shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-xs open:animate-fadeIn light:border-slate-300 light:text-neutral-900"
+	class="theme-dark-card m-auto w-[92vw] max-w-xl rounded-2xl border border-white/15 bg-gradient-to-br from-[#101010] to-[#202020] p-0 text-white shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-xs light:border-slate-300 light:text-neutral-900"
 >
 	<div class="relative p-6 sm:p-7">
 		<button
@@ -88,6 +88,38 @@
 	</div>
 </dialog>
 
+<style is:global>
+	::view-transition-group(uses-item-card),
+	::view-transition-group(uses-item-icon),
+	::view-transition-group(uses-item-title) {
+		animation-duration: 300ms;
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	::view-transition-group(uses-item-card) {
+		z-index: 1;
+	}
+
+	::view-transition-group(uses-item-icon),
+	::view-transition-group(uses-item-title) {
+		z-index: 2;
+	}
+
+	::view-transition-old(uses-item-icon),
+	::view-transition-new(uses-item-icon) {
+		height: 100%;
+		width: 100%;
+		object-fit: contain;
+	}
+
+	::view-transition-old(uses-item-title),
+	::view-transition-new(uses-item-title) {
+		height: 100%;
+		width: 100%;
+		object-fit: contain;
+	}
+</style>
+
 <script>
 	function initUsesModal() {
 		const modal = document.getElementById(
@@ -107,12 +139,36 @@
 		) as HTMLAnchorElement | null;
 		const closeBtn = modal.querySelector("[data-close-modal]");
 
-		document.addEventListener("click", (event) => {
-			const trigger = (event.target as HTMLElement | null)?.closest(
-				"[data-uses-item]",
-			) as HTMLElement | null;
-			if (!trigger) return;
+		let activeTrigger: HTMLElement | null = null;
+		let isTransitioning = false;
 
+		const supportsViewTransitions = () =>
+			typeof document.startViewTransition === "function" &&
+			!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+		function getTriggerParts(trigger: HTMLElement | null) {
+			return {
+				card: trigger,
+				img: trigger?.querySelector("img") as HTMLElement | null,
+				label: trigger?.querySelector(
+					"[data-uses-item-label]",
+				) as HTMLElement | null,
+			};
+		}
+
+		function setTransitionNames(
+			card: HTMLElement | null,
+			img: HTMLElement | null,
+			label: HTMLElement | null,
+			enabled: boolean,
+		) {
+			if (card) card.style.viewTransitionName = enabled ? "uses-item-card" : "";
+			if (img) img.style.viewTransitionName = enabled ? "uses-item-icon" : "";
+			if (label)
+				label.style.viewTransitionName = enabled ? "uses-item-title" : "";
+		}
+
+		function populateModal(trigger: HTMLElement) {
 			const { label, imgSrc, imgAlt, href, description, tag, sponsored } =
 				trigger.dataset;
 
@@ -163,16 +219,79 @@
 					linkEl.classList.add("hidden");
 				}
 			}
+		}
 
-			modal.showModal();
+		function openModal(trigger: HTMLElement) {
+			if (isTransitioning || modal.open) return;
+			activeTrigger = trigger;
+			populateModal(trigger);
+
+			if (!supportsViewTransitions()) {
+				modal.showModal();
+				return;
+			}
+
+			isTransitioning = true;
+			const parts = getTriggerParts(trigger);
+			setTransitionNames(parts.card, parts.img, parts.label, true);
+
+			const transition = document.startViewTransition(() => {
+				setTransitionNames(parts.card, parts.img, parts.label, false);
+				setTransitionNames(modal, imgEl, titleEl, true);
+				modal.showModal();
+			});
+
+			transition.finished.finally(() => {
+				isTransitioning = false;
+			});
+		}
+
+		function closeModal() {
+			if (isTransitioning || !modal.open) return;
+
+			if (!supportsViewTransitions() || !activeTrigger?.isConnected) {
+				setTransitionNames(modal, imgEl, titleEl, false);
+				modal.close();
+				activeTrigger = null;
+				return;
+			}
+
+			isTransitioning = true;
+			const parts = getTriggerParts(activeTrigger);
+			setTransitionNames(modal, imgEl, titleEl, true);
+
+			const transition = document.startViewTransition(() => {
+				setTransitionNames(modal, imgEl, titleEl, false);
+				modal.close();
+				setTransitionNames(parts.card, parts.img, parts.label, true);
+			});
+
+			transition.finished.finally(() => {
+				setTransitionNames(parts.card, parts.img, parts.label, false);
+				activeTrigger = null;
+				isTransitioning = false;
+			});
+		}
+
+		document.addEventListener("click", (event) => {
+			const trigger = (event.target as HTMLElement | null)?.closest(
+				"[data-uses-item]",
+			) as HTMLElement | null;
+			if (!trigger) return;
+			openModal(trigger);
 		});
 
-		closeBtn?.addEventListener("click", () => modal.close());
+		closeBtn?.addEventListener("click", () => closeModal());
 
 		modal.addEventListener("click", (event) => {
 			if (event.target === modal) {
-				modal.close();
+				closeModal();
 			}
+		});
+
+		modal.addEventListener("cancel", (event) => {
+			event.preventDefault();
+			closeModal();
 		});
 	}
 
