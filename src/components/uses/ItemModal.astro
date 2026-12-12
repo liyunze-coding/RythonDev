@@ -1,14 +1,14 @@
 <dialog
 	id="uses-item-modal"
 	aria-labelledby="uses-modal-title"
-	class="theme-dark-card m-auto w-[92vw] max-w-xl rounded-2xl border border-white/15 bg-gradient-to-br from-[#101010] to-[#202020] p-0 text-white shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-xs light:border-slate-300 light:text-neutral-900"
+	class="theme-dark-card light:border-slate-300 light:text-neutral-900 m-auto w-[92vw] max-w-xl rounded-2xl border border-white/15 bg-gradient-to-br from-[#101010] to-[#202020] p-0 text-white shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-xs"
 >
 	<div class="relative p-6 sm:p-7">
 		<button
 			type="button"
 			data-close-modal
 			aria-label="Close modal"
-			class="absolute top-4 right-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-white/10 hover:text-white light:text-neutral-500 light:hover:bg-black/10 light:hover:text-neutral-900"
+			class="light:text-neutral-500 light:hover:bg-black/10 light:hover:text-neutral-900 absolute top-4 right-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
 		>
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
@@ -26,9 +26,11 @@
 			</svg>
 		</button>
 
-		<div class="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+		<div
+			class="flex flex-col items-center gap-6 sm:flex-row sm:items-start"
+		>
 			<div
-				class="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 sm:h-32 sm:w-32 light:border-slate-200 light:bg-slate-100"
+				class="light:border-slate-200 light:bg-slate-100 flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-4 sm:h-32 sm:w-32"
 			>
 				<img
 					id="uses-modal-img"
@@ -40,7 +42,7 @@
 
 			<div class="flex min-w-0 flex-1 flex-col text-center sm:text-left">
 				<div
-					class="flex flex-wrap items-center justify-center gap-2 pr-0 sm:justify-start sm:pr-8"
+					class="flex flex-col flex-wrap items-center justify-center gap-2 pr-0 sm:justify-start sm:pr-8"
 				>
 					<h3 id="uses-modal-title" class="text-2xl font-bold"></h3>
 					<span
@@ -91,7 +93,8 @@
 <style is:global>
 	::view-transition-group(uses-item-card),
 	::view-transition-group(uses-item-icon),
-	::view-transition-group(uses-item-title) {
+	::view-transition-group(uses-item-title),
+	::view-transition-group(uses-item-tag) {
 		animation-duration: 300ms;
 		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 	}
@@ -101,7 +104,8 @@
 	}
 
 	::view-transition-group(uses-item-icon),
-	::view-transition-group(uses-item-title) {
+	::view-transition-group(uses-item-title),
+	::view-transition-group(uses-item-tag) {
 		z-index: 2;
 	}
 
@@ -114,6 +118,13 @@
 
 	::view-transition-old(uses-item-title),
 	::view-transition-new(uses-item-title) {
+		height: 100%;
+		width: 100%;
+		object-fit: contain;
+	}
+
+	::view-transition-old(uses-item-tag),
+	::view-transition-new(uses-item-tag) {
 		height: 100%;
 		width: 100%;
 		object-fit: contain;
@@ -153,6 +164,9 @@
 				label: trigger?.querySelector(
 					"[data-uses-item-label]",
 				) as HTMLElement | null,
+				tag: trigger?.querySelector(
+					"[data-uses-item-tag]",
+				) as HTMLElement | null,
 			};
 		}
 
@@ -160,12 +174,19 @@
 			card: HTMLElement | null,
 			img: HTMLElement | null,
 			label: HTMLElement | null,
+			tag: HTMLElement | null,
 			enabled: boolean,
 		) {
-			if (card) card.style.viewTransitionName = enabled ? "uses-item-card" : "";
-			if (img) img.style.viewTransitionName = enabled ? "uses-item-icon" : "";
+			if (card)
+				card.style.viewTransitionName = enabled ? "uses-item-card" : "";
+			if (img)
+				img.style.viewTransitionName = enabled ? "uses-item-icon" : "";
 			if (label)
-				label.style.viewTransitionName = enabled ? "uses-item-title" : "";
+				label.style.viewTransitionName = enabled
+					? "uses-item-title"
+					: "";
+			if (tag)
+				tag.style.viewTransitionName = enabled ? "uses-item-tag" : "";
 		}
 
 		function populateModal(trigger: HTMLElement) {
@@ -233,15 +254,32 @@
 
 			isTransitioning = true;
 			const parts = getTriggerParts(trigger);
-			setTransitionNames(parts.card, parts.img, parts.label, true);
+			const modalTag =
+				parts.tag && tagEl && !tagEl.classList.contains("hidden")
+					? tagEl
+					: null;
+			setTransitionNames(
+				parts.card,
+				parts.img,
+				parts.label,
+				parts.tag,
+				true,
+			);
 
 			const transition = document.startViewTransition(() => {
-				setTransitionNames(parts.card, parts.img, parts.label, false);
-				setTransitionNames(modal, imgEl, titleEl, true);
+				setTransitionNames(
+					parts.card,
+					parts.img,
+					parts.label,
+					parts.tag,
+					false,
+				);
+				setTransitionNames(modal, imgEl, titleEl, modalTag, true);
 				modal.showModal();
 			});
 
 			transition.finished.finally(() => {
+				setTransitionNames(modal, imgEl, titleEl, modalTag, false);
 				isTransitioning = false;
 			});
 		}
@@ -250,7 +288,7 @@
 			if (isTransitioning || !modal.open) return;
 
 			if (!supportsViewTransitions() || !activeTrigger?.isConnected) {
-				setTransitionNames(modal, imgEl, titleEl, false);
+				setTransitionNames(modal, imgEl, titleEl, tagEl, false);
 				modal.close();
 				activeTrigger = null;
 				return;
@@ -258,16 +296,32 @@
 
 			isTransitioning = true;
 			const parts = getTriggerParts(activeTrigger);
-			setTransitionNames(modal, imgEl, titleEl, true);
+			const modalTag =
+				parts.tag && tagEl && !tagEl.classList.contains("hidden")
+					? tagEl
+					: null;
+			setTransitionNames(modal, imgEl, titleEl, modalTag, true);
 
 			const transition = document.startViewTransition(() => {
-				setTransitionNames(modal, imgEl, titleEl, false);
+				setTransitionNames(modal, imgEl, titleEl, modalTag, false);
 				modal.close();
-				setTransitionNames(parts.card, parts.img, parts.label, true);
+				setTransitionNames(
+					parts.card,
+					parts.img,
+					parts.label,
+					parts.tag,
+					true,
+				);
 			});
 
 			transition.finished.finally(() => {
-				setTransitionNames(parts.card, parts.img, parts.label, false);
+				setTransitionNames(
+					parts.card,
+					parts.img,
+					parts.label,
+					parts.tag,
+					false,
+				);
 				activeTrigger = null;
 				isTransitioning = false;
 			});
