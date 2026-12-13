@@ -42,7 +42,7 @@
 
 			<div class="flex min-w-0 flex-1 flex-col text-center sm:text-left">
 				<div
-					class="flex flex-col flex-wrap items-center justify-center gap-2 pr-0 sm:justify-start sm:pr-8"
+					class="flex flex-col flex-wrap items-center justify-center gap-2 pr-0 sm:items-start sm:justify-start sm:pr-8"
 				>
 					<h3 id="uses-modal-title" class="text-2xl font-bold"></h3>
 					<span
@@ -133,10 +133,11 @@
 
 <script>
 	function initUsesModal() {
-		const modal = document.getElementById(
+		const modalEl = document.getElementById(
 			"uses-item-modal",
 		) as HTMLDialogElement | null;
-		if (!modal || modal.dataset.initialized === "true") return;
+		if (!modalEl || modalEl.dataset.initialized === "true") return;
+		const modal = modalEl;
 		modal.dataset.initialized = "true";
 
 		const imgEl = document.getElementById(
